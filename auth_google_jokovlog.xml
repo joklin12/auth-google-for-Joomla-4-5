@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_auth_google_jokovlog</name>
+    <author>Jokovlog</author>
+    <creationDate>September 2025</creationDate>
+    <copyright>Copyright (C) 2025 Jokovlog. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.0</version> <description>PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_XML_DESCRIPTION</description>
+
+    <files>
+        <filename plugin="auth_google_jokovlog">auth_google_jokovlog.php</filename>
+        <filename>services.php</filename>
+        <folder>fields</folder>
+        <folder>language</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.plg_system_auth_google_jokovlog.ini</language>
+        <language tag="en-GB">en-GB/en-GB.plg_system_auth_google_jokovlog.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldpath="/plugins/system/auth_google_jokovlog/fields">
+                <field
+                    name="google_client_id"
+                    type="text"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_CLIENT_ID_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_CLIENT_ID_DESC"
+                    size="50"
+                    required="true"
+                />
+                <field
+                    name="google_client_secret"
+                    type="password"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_CLIENT_SECRET_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_CLIENT_SECRET_DESC"
+                    size="50"
+                    required="true"
+                />
+                <field
+                    name="allow_user_creation"
+                    type="list"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ALLOW_USER_CREATION_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ALLOW_USER_CREATION_DESC"
+                    default="0"
+                    >
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field
+                    name="allowed_google_accounts"
+                    type="textarea"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ALLOWED_ACCOUNTS_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ALLOWED_ACCOUNTS_DESC"
+                    rows="3"
+                    default=""
+                    filter="string"
+                />
+                
+                <field
+                    name="google_redirect_uri"
+                    type="redirecturi"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_REDIRECT_URI_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_REDIRECT_URI_DESC"
+                />
+                <field
+                    name="google_admin_redirect_uri"
+                    type="adminredirecturi"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ADMIN_REDIRECT_URI_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ADMIN_REDIRECT_URI_DESC"
+                />
+            </fieldset>
+            <fieldset name="advanced" label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ADVANCED_SETTINGS_LABEL">
+                <field
+                    name="module_target"
+                    type="text"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_MODULE_TARGET_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_MODULE_TARGET_DESC"
+                    default=".mod-login__options"
+                    size="50"
+                />
+                <field
+                    name="component_target"
+                    type="text"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_COMPONENT_TARGET_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_COMPONENT_TARGET_DESC"
+                    default=".com-users-login__reset"
+                    size="50"
+                />
+                <field
+                    name="admin_target"
+                    type="text"
+                    label="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ADMIN_TARGET_LABEL"
+                    description="PLG_SYSTEM_AUTH_GOOGLE_JOKOVLOG_ADMIN_TARGET_DESC"
+                    default=".mt-4"
+                    size="50"
+                />
+            </fieldset>
+        </fields>
+    </config>
+    <updateservers>
+        <server type="extension" priority="1" name="Google Login by Jokovlog Update Server">https://jokovlog.my.id/updates/plg_system_auth_google_jokovlog.xml</server>
+    </updateservers>	
+</extension>
